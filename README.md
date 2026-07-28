@@ -1,15 +1,12 @@
 # AI-ML-Assignment-6
 Weather Condition Classification using Support Vector Machine (SVM) and Open-Meteo API
+<br/><br/>
 
-**Name:** Prakhar Bhardwaj  
-
-**Registration Number:** 23MEI10051 
-
-**Application Number:** IN26011412
-
-**Batch Number:** 1A
-
-**Email ID:** prakhar.23mei10051@vitbhopal.ac.in 
+**Name:** Itisha Maheshwari  <br/>
+**Registration Number:** 23BCE10851 <br/>
+**Application Number:** IN26011626 <br/>
+**Batch Number:** 1A <br/>
+**Email ID:** itisha.23bce10851@vitbhopal.ac.in 
 
 ## Objective
 The objective of this project is to build an SVM classification model using an RBF kernel to accurately classify weather conditions as 'Warm' ($\ge 25^\circ\text{C}$) or 'Cool' ($< 25^\circ\text{C}$) based on hourly meteorological features fetched live from the Open-Meteo API[cite: 2].
