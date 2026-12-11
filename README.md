@@ -1,46 +1,79 @@
-# AI-ML-Assignment-6
-Weather Condition Classification using Support Vector Machine (SVM) and Open-Meteo API
-<br/><br/>
+# Weather Condition Classification using SVM and the Open-Meteo API
 
-**Name:** Itisha Maheshwari  <br/>
-**Registration Number:** 23BCE10851 <br/>
-**Application Number:** IN26011626 <br/>
-**Batch Number:** 1A <br/>
-**Email ID:** itisha.23bce10851@vitbhopal.ac.in 
+An SVM classifier with an RBF kernel that labels hourly weather conditions in Delhi as **Warm** (temperature of 25°C or above) or **Cool** (below 25°C), using meteorological data fetched from the Open-Meteo API.
 
 ## Objective
-The objective of this project is to build an SVM classification model using an RBF kernel to accurately classify weather conditions as 'Warm' ($\ge 25^\circ\text{C}$) or 'Cool' ($< 25^\circ\text{C}$) based on hourly meteorological features fetched live from the Open-Meteo API[cite: 2].
 
-## Data Source & API Documentation
-- **API Documentation:** [Open-Meteo API](https://open-meteo.com/)[cite: 2]
-- **Endpoint Used:** Open-Meteo Historical Archive API (`temperature_2m`, `relative_humidity_2m`, `surface_pressure`, `wind_speed_10m`)[cite: 2]
+Build and evaluate a non-linear SVM classification model that predicts weather class from humidity, surface pressure, and wind speed.
 
-## Libraries Used
-- `requests`
-- `pandas`
-- `numpy`
-- `matplotlib`
-- `seaborn`
-- `scikit-learn`
+## Data Source
+
+- **API:** [Open-Meteo](https://open-meteo.com/), Historical Archive API
+- **Location:** Delhi, India (latitude 28.61, longitude 77.23)
+- **Variables retrieved:** `temperature_2m`, `relative_humidity_2m`, `surface_pressure`, `wind_speed_10m` (hourly)
+- **Date range / number of records:** `<fill in>`
+- **Target variable:** `Weather_Class`, derived from temperature (Warm = 1 if at least 25°C, Cool = 0 otherwise)
+- **Features:** relative humidity, surface pressure, wind speed
 
 ## Methodology
-1. **Data Collection & Understanding**: Fetched historical hourly weather observations for Delhi (Lat: 28.61, Long: 77.23) and defined the target variable `Weather_Class`[cite: 2].
-2. **Data Preprocessing**:
-   - Dropped non-predictive attributes (`time`)[cite: 2].
-   - Encoded binary target variable (`Warm`: 1, `Cool`: 0)[cite: 2].
-   - Split dataset into 80% training and 20% testing sets using stratified sampling[cite: 2].
-   - Standardized features using `StandardScaler` to equalize feature contributions across Euclidean distance margins[cite: 2].
-3. **Model Development**: Trained a `SVC` model using the `rbf` kernel on standardized training features[cite: 2].
-4. **Model Evaluation**: Evaluated performance using Accuracy, Precision, Recall, F1-Score, and a Confusion Matrix heatmap[cite: 2].
+
+### 1. Data Collection and Understanding
+Fetched historical hourly observations from the API with `requests` and defined the target `Weather_Class` from temperature.
+
+### 2. Preprocessing
+- Dropped the non-predictive `time` column.
+- Encoded the target (Warm = 1, Cool = 0).
+- Split into 80% training and 20% testing sets using stratified sampling.
+- Standardized features with `StandardScaler`, because the RBF kernel is distance-based and sensitive to feature scale.
+
+### 3. Model Development
+Trained an `SVC` with an RBF kernel on the standardized training features.
+
+### 4. Evaluation
+Accuracy, precision, recall, F1-score, and a confusion matrix heatmap.
 
 ## Results
 
 | Metric | Score |
-| :--- | :--- |
-| **Accuracy** | 98.86% |
-| **Precision** | 99.15% |
-| **Recall** | 98.98% |
-| **F1-Score** | 0.9906 |
+|---|---|
+| Accuracy | 98.86% |
+| Precision | 99.15% |
+| Recall | 98.98% |
+| F1-score | 0.9906 |
 
-## Conclusion
-The SVM model ($RBF\text{ kernel}$) effectively separates warm and cool weather states using surface pressure, humidity, and wind speed features[cite: 2]. Feature standardization using `StandardScaler` is essential to prevent large-magnitude variables from biasing the optimal decision boundary margin[cite: 2]. While SVM provides strong non-linear decision boundary fitting, its computational cost scales heavily with dataset size[cite: 2].
+<!-- Add your confusion matrix: ![Confusion Matrix](./confusion_matrix.png) -->
+
+## Key Takeaways
+
+- The model separates warm and cool hours very well using only humidity, pressure, and wind speed.
+- **Feature scaling matters for SVM.** Without standardization, features with large numeric ranges (such as pressure) would dominate the RBF kernel's distance calculation and skew the decision boundary.
+- The RBF kernel lets the SVM fit a non-linear decision boundary.
+
+## Limitations
+
+- **Single city and period:** the model was trained on one location and time range, so it may not transfer to other climates or seasons.
+- **Time-series data with a random split:** consecutive hourly readings are strongly correlated, so a random train/test split can place near-identical neighboring hours in both sets and inflate the scores. A chronological split would give a more realistic estimate.
+- **Scalability:** SVM training cost grows quickly with dataset size.
+- **Hyperparameters:** `C` and `gamma` were not tuned.
+
+## Future Work
+
+- Use a time-based train/test split and compare against the random split.
+- Tune `C` and `gamma` with cross-validated grid search.
+- Compare against Logistic Regression and Random Forest.
+- Extend to multiple cities and seasons to test generalization.
+
+## Tech Stack
+
+Python, requests, pandas, NumPy, scikit-learn, Matplotlib, Seaborn
+
+## How to Run
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install requests pandas numpy scikit-learn matplotlib seaborn
+jupyter notebook
+```
+
+The notebook fetches data live from the Open-Meteo API, so an internet connection is required.
